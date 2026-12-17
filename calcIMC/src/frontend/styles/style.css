@@ -512,3 +512,20 @@ input:focus-visible {
     outline: 2px solid #001242;
     outline-offset: 2px;
 }
+
+/* Estado inicial: aguardando cálculo */
+.status-pending {
+    background-color: #e0e0e0;
+    color: #555;
+}
+
+/* Destaque para campos inválidos */
+.form-control[aria-invalid="true"] {
+    border: 2px solid #b42318;
+    background-color: #fff5f5;
+}
+
+.form-control[aria-invalid="true"]:focus {
+    outline: 2px solid #b42318;
+    outline-offset: 2px;
+}

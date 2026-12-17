@@ -45,6 +45,7 @@ export function atualizarVisaoGeral(
 
     // Remove a classificação visual anterior.
     elementoClassificacao.classList.remove(
+        "status-pending",
         "status-underweight",
         "status-normal",
         "status-overweight",
@@ -111,6 +112,7 @@ export function limparResultado(): void {
         "status-overweight",
         "status-obesity"
     );
+    elementoClassificacao.classList.add("status-pending");
     elementoPeso.textContent = "-- kg";
     elementoAltura.textContent = "-- m";
     elementoResultado.textContent = "";

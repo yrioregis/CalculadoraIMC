@@ -33,9 +33,26 @@ formulario.addEventListener("submit", (evento) => {
 
     if (!validacao.valido) {
         limparResultado();
+
         mostrarErros(elementoResultado, validacao.erros);
+
+        // Identifica visualmente os campos inválidos.
+        campoPeso.setAttribute(
+            "aria-invalid",
+            String(!Number.isFinite(peso) || peso <= 0)
+        );
+
+        campoAltura.setAttribute(
+            "aria-invalid",
+            String(!Number.isFinite(altura) || altura <= 0)
+        );
+
         return;
     }
+
+    // Remove a indicação de erro após uma validação bem-sucedida.
+    campoPeso.removeAttribute("aria-invalid");
+    campoAltura.removeAttribute("aria-invalid");
 
     const imc = calcularIMC(peso, altura);
     const classificacao = classificarIMC(imc);
@@ -50,4 +67,14 @@ formulario.addEventListener("submit", (evento) => {
 // Limpa os resultados quando o formulário é resetado.
 formulario.addEventListener("reset", () => {
     limparResultado();
+});
+
+// Remove a indicação visual de erro quando o usuário altera o peso.
+campoPeso.addEventListener("input", () => {
+    campoPeso.removeAttribute("aria-invalid");
+});
+
+// Remove a indicação visual de erro quando o usuário altera a altura.
+campoAltura.addEventListener("input", () => {
+    campoAltura.removeAttribute("aria-invalid");
 });
