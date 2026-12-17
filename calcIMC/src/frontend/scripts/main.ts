@@ -9,6 +9,7 @@ import {
     limparResultado
 } from "./ui/result";
 import { converterEntradaNumerica } from "./utils/number";
+import { adicionarRegistro } from "../../core/history";
 
 // Recupera os elementos da interface.
 const formulario = document.querySelector<HTMLFormElement>("form.form");
@@ -56,6 +57,14 @@ formulario.addEventListener("submit", (evento) => {
 
     const imc = calcularIMC(peso, altura);
     const classificacao = classificarIMC(imc);
+
+    // Registra o cálculo no histórico.
+    adicionarRegistro({
+        peso,
+        altura,
+        imc,
+        classificacao
+    });
 
     // Atualiza o resultado da calculadora.
     mostrarResultado(elementoResultado, imc, classificacao);

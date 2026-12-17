@@ -1,4 +1,5 @@
 import type { ClassificacaoIMC } from "../../../core/classification";
+import { formatarNumero } from "../utils/number";
 
 /**
  * Exibe o resultado do cálculo na interface.
@@ -9,7 +10,7 @@ export function mostrarResultado(
     classificacao: ClassificacaoIMC
 ): void {
     elemento.textContent =
-        `Seu IMC é ${imc.toFixed(2)} — ${classificacao}`;
+    `Seu IMC é ${formatarNumero(imc)} — ${classificacao}`;
 }
 
 /**
@@ -40,7 +41,7 @@ export function atualizarVisaoGeral(
         throw new Error("Não foi possível localizar os indicadores da visão geral.");
     }
 
-    elementoIMC.textContent = imc.toFixed(2);
+    elementoIMC.textContent = formatarNumero(imc);
     elementoClassificacao.textContent = classificacao;
 
     // Remove a classificação visual anterior.
@@ -85,8 +86,8 @@ export function atualizarVisaoGeral(
 
     faixasIMC[indiceVisual]?.classList.add("scale-active");
 
-    elementoPeso.textContent = `${peso.toFixed(2)} kg`;
-    elementoAltura.textContent = `${altura.toFixed(2)} m`;
+    elementoPeso.textContent = `${formatarNumero(peso)} kg`;
+    elementoAltura.textContent = `${formatarNumero(altura)} m`;
 }
 
 /**

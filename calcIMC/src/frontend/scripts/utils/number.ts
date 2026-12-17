@@ -20,3 +20,14 @@ export function converterEntradaNumerica(valor: string): number {
 
     return Number(valorNormalizado);
 }
+
+/**
+ * Formata um número utilizando duas casas decimais.
+ * Utiliza o padrão brasileiro de separação decimal.
+ */
+export function formatarNumero(valor: number): string {
+    return valor.toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
