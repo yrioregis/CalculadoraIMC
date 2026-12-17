@@ -1,12 +1,22 @@
 
 /**
+ * Representa as classificações possíveis do IMC para adultos.
+ */
+export type ClassificacaoIMC =
+    | "Abaixo do peso"
+    | "Peso normal"
+    | "Sobrepeso"
+    | "Obesidade grau I"
+    | "Obesidade grau II"
+    | "Obesidade grau III";
+
+/**
  * Classifica o IMC de acordo com as faixas de referência para adultos.
  *
  * @param imc Resultado do Índice de Massa Corporal.
  * @returns Classificação correspondente ao IMC.
  */
-export function classificarIMC(imc: number): string {
-
+export function classificarIMC(imc: number): ClassificacaoIMC {
     if (!Number.isFinite(imc) || imc <= 0) {
         throw new Error("IMC inválido.");
     }

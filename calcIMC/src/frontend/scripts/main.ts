@@ -3,6 +3,7 @@ import { calcularIMC } from "../../core/imc";
 import { classificarIMC } from "../../core/classification";
 import { validarDadosIMC } from "../../core/validation";
 import { mostrarResultado, mostrarErros } from "./ui/result";
+import { converterEntradaNumerica } from "./utils/number";
 
 // Recupera os elementos da interface.
 const formulario = document.querySelector<HTMLFormElement>("form.form");
@@ -19,10 +20,8 @@ if (!formulario || !campoPeso || !campoAltura || !elementoResultado) {
 formulario.addEventListener("submit", (evento) => {
     evento.preventDefault();
 
-    const peso = Number(campoPeso.value);
-
-    // Permite que a altura seja informada com vírgula ou ponto decimal.
-    const altura = Number(campoAltura.value.trim().replace(",", "."));
+    const peso = converterEntradaNumerica(campoPeso.value);
+    const altura = converterEntradaNumerica(campoAltura.value);
 
     // Valida os dados antes de realizar o cálculo.
     const validacao = validarDadosIMC(peso, altura);

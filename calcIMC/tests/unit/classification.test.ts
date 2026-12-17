@@ -2,34 +2,28 @@
 import { describe, expect, it } from "vitest";
 import { classificarIMC } from "../../src/core/classification";
 
-describe("classificarIMC", () => {
-
-    it("deve classificar abaixo do peso", () => {
-        expect(classificarIMC(18.49)).toBe("Abaixo do peso");
+describe("classificarIMC - valores de fronteira", () => {
+    it.each([
+        [18.49, "Abaixo do peso"],
+        [18.50, "Peso normal"],
+        [24.99, "Peso normal"],
+        [25.00, "Sobrepeso"],
+        [29.99, "Sobrepeso"],
+        [30.00, "Obesidade grau I"],
+        [34.99, "Obesidade grau I"],
+        [35.00, "Obesidade grau II"],
+        [39.99, "Obesidade grau II"],
+        [40.00, "Obesidade grau III"]
+    ])("deve classificar IMC %s corretamente", (imc, classificacao) => {
+        expect(classificarIMC(imc)).toBe(classificacao);
     });
+});
 
-    it("deve classificar peso normal", () => {
-        expect(classificarIMC(22.86)).toBe("Peso normal");
-    });
-
-    it("deve classificar sobrepeso", () => {
-        expect(classificarIMC(27)).toBe("Sobrepeso");
-    });
-
-    it("deve classificar obesidade grau I", () => {
-        expect(classificarIMC(32)).toBe("Obesidade grau I");
-    });
-
-    it("deve classificar obesidade grau II", () => {
-        expect(classificarIMC(37)).toBe("Obesidade grau II");
-    });
-
-    it("deve classificar obesidade grau III", () => {
-        expect(classificarIMC(42)).toBe("Obesidade grau III");
-    });
-
-    it("deve rejeitar IMC inválido", () => {
-        expect(() => classificarIMC(0)).toThrow("IMC inválido.");
-    });
-
+describe("classificarIMC - valores inválidos", () => {
+    it.each([0, -1, NaN, Infinity, -Infinity])(
+        "deve rejeitar o IMC inválido %s",
+        (imc) => {
+            expect(() => classificarIMC(imc)).toThrow("IMC inválido.");
+        }
+    );
 });

@@ -15,7 +15,7 @@ describe("validarDadosIMC", () => {
 
         expect(resultado.valido).toBe(false);
         expect(resultado.erros).toContain(
-            "O peso deve ser um número maior que zero."
+            "Informe um peso válido, maior que zero."
         );
     });
 
@@ -24,7 +24,7 @@ describe("validarDadosIMC", () => {
 
         expect(resultado.valido).toBe(false);
         expect(resultado.erros).toContain(
-            "A altura deve ser um número maior que zero."
+            "Informe uma altura válida, maior que zero."
         );
     });
 
@@ -37,6 +37,13 @@ describe("validarDadosIMC", () => {
 
     it("deve rejeitar valores não numéricos ou infinitos", () => {
         const resultado = validarDadosIMC(NaN, Infinity);
+
+        expect(resultado.valido).toBe(false);
+        expect(resultado.erros).toHaveLength(2);
+    });
+
+    it("deve rejeitar campos vazios representados por NaN", () => {
+        const resultado = validarDadosIMC(NaN, NaN);
 
         expect(resultado.valido).toBe(false);
         expect(resultado.erros).toHaveLength(2);

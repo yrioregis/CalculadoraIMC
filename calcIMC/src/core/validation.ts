@@ -18,11 +18,11 @@ export function validarDadosIMC(
     const erros: string[] = [];
 
     if (!Number.isFinite(peso) || peso <= 0) {
-        erros.push("O peso deve ser um número maior que zero.");
+        erros.push("Informe um peso válido, maior que zero.");
     }
 
     if (!Number.isFinite(altura) || altura <= 0) {
-        erros.push("A altura deve ser um número maior que zero.");
+        erros.push("Informe uma altura válida, maior que zero.");
     }
 
     return {
