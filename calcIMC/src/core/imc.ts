@@ -1,17 +1,13 @@
 
 /**
- * Calcula o Índice de Massa Corporal (IMC).
+ * Calcula o Índice de Massa Corporal.
  *
- * Fórmula: peso / (altura * altura)
+ * Mantém a precisão completa do cálculo.
  *
- * @param weight Peso em quilogramas.
- * @param height Altura em metros.
- * @returns Resultado do IMC com duas casas decimais.
+ * @param peso Peso informado em quilogramas.
+ * @param altura Altura informada em metros.
+ * @returns Resultado do IMC sem arredondamento.
  */
-export function calculateIMC(
-    weight: number,
-    height: number
-): number {
-
-    return Number((weight / height ** 2).toFixed(2));
+export function calcularIMC(peso: number, altura: number): number {
+    return peso / altura ** 2;
 }
