@@ -10,6 +10,7 @@ import {
 } from "./ui/result";
 import { converterEntradaNumerica } from "./utils/number";
 import { adicionarRegistro } from "../../core/history";
+import { atualizarHistorico } from "./ui/history";
 
 // Recupera os elementos da interface.
 const formulario = document.querySelector<HTMLFormElement>("form.form");
@@ -71,6 +72,9 @@ formulario.addEventListener("submit", (evento) => {
 
     // Atualiza os indicadores da visão geral.
     atualizarVisaoGeral(imc, classificacao, peso, altura);
+
+    // Atualiza a tabela de histórico.
+    atualizarHistorico();
 });
 
 // Limpa os resultados quando o formulário é resetado.

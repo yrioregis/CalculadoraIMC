@@ -55,6 +55,10 @@
                 <a href="#calculate" class="nav-item">
                     Calcular IMC
                 </a>
+
+                <a href="#history" class="nav-item">
+                    Histórico
+                </a>
             </nav>
 
             <!-- Visão geral -->
@@ -129,6 +133,49 @@
                                 <strong id="overview-altura">-- m</strong>
                             </div>
                         </article>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Histórico de cálculos -->
+            <section id="history" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-label">REGISTROS</span>
+                        <h2>Histórico de cálculos</h2>
+                        <p>Consulte os resultados dos cálculos realizados.</p>
+                    </div>
+                </div>
+
+                <div class="history-card">
+
+                    <div class="history-header">
+                        <span id="history-count">0 registros</span>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table history-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Data</th>
+                                    <th scope="col">Peso</th>
+                                    <th scope="col">Altura</th>
+                                    <th scope="col">IMC</th>
+                                    <th scope="col">Classificação</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="history-body">
+                                <tr>
+                                    <td colspan="5" class="history-empty">
+                                        Nenhum cálculo realizado.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
 
                 </div>

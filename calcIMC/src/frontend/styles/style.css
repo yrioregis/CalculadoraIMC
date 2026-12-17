@@ -529,3 +529,61 @@ input:focus-visible {
     outline: 2px solid #b42318;
     outline-offset: 2px;
 }
+
+/* Seção de histórico */
+.history-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.history-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.history-table {
+    margin-bottom: 0;
+    vertical-align: middle;
+    font-size: 0.9rem;
+}
+
+.history-table thead th {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 700;
+    white-space: nowrap;
+    padding: 14px;
+}
+
+.history-table tbody td {
+    padding: 14px;
+}
+
+.history-empty {
+    text-align: center;
+    color: #777;
+    padding: 30px !important;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .history-card {
+        padding: 14px;
+    }
+
+    .history-table {
+        font-size: 0.8rem;
+    }
+
+    .history-table thead th,
+    .history-table tbody td {
+        padding: 10px;
+    }
+}
