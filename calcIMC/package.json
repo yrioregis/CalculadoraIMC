@@ -1,6 +1,7 @@
 {
   "name": "calculadora-imc",
   "version": "1.0.0",
+  "type": "module",
   "description": "Aplicação para cálculo e acompanhamento do Índice de Massa Corporal",
   "scripts": {
     "dev": "vite",
