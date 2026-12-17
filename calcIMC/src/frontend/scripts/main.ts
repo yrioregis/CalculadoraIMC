@@ -2,7 +2,12 @@
 import { calcularIMC } from "../../core/imc";
 import { classificarIMC } from "../../core/classification";
 import { validarDadosIMC } from "../../core/validation";
-import { mostrarResultado, mostrarErros } from "./ui/result";
+import {
+    mostrarResultado,
+    mostrarErros,
+    atualizarVisaoGeral,
+    limparResultado
+} from "./ui/result";
 import { converterEntradaNumerica } from "./utils/number";
 
 // Recupera os elementos da interface.
@@ -31,10 +36,17 @@ formulario.addEventListener("submit", (evento) => {
         return;
     }
 
-    // Calcula e classifica o IMC.
     const imc = calcularIMC(peso, altura);
     const classificacao = classificarIMC(imc);
 
-    // Apresenta o resultado.
+    // Atualiza o resultado da calculadora.
     mostrarResultado(elementoResultado, imc, classificacao);
+
+    // Atualiza os indicadores da visão geral.
+    atualizarVisaoGeral(imc, classificacao, peso, altura);
+});
+
+// Limpa os resultados quando o formulário é resetado.
+formulario.addEventListener("reset", () => {
+    limparResultado();
 });
