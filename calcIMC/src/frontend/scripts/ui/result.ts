@@ -42,6 +42,48 @@ export function atualizarVisaoGeral(
 
     elementoIMC.textContent = imc.toFixed(2);
     elementoClassificacao.textContent = classificacao;
+
+    // Remove a classificação visual anterior.
+    elementoClassificacao.classList.remove(
+        "status-underweight",
+        "status-normal",
+        "status-overweight",
+        "status-obesity"
+    );
+
+    // Aplica a classe correspondente à classificação atual.
+    const classesClassificacao: Record<ClassificacaoIMC, string> = {
+        "Abaixo do peso": "status-underweight",
+        "Peso normal": "status-normal",
+        "Sobrepeso": "status-overweight",
+        "Obesidade grau I": "status-obesity",
+        "Obesidade grau II": "status-obesity",
+        "Obesidade grau III": "status-obesity"
+    };
+
+    elementoClassificacao.classList.add(classesClassificacao[classificacao]);
+
+    // Atualiza o destaque da faixa correspondente ao IMC.
+    const faixasIMC = document.querySelectorAll<HTMLElement>(".scale-item");
+
+    faixasIMC.forEach((faixa) => {
+        faixa.classList.remove("scale-active");
+    });
+
+    const indiceFaixa = [
+        "Abaixo do peso",
+        "Peso normal",
+        "Sobrepeso",
+        "Obesidade grau I",
+        "Obesidade grau II",
+        "Obesidade grau III"
+    ].indexOf(classificacao);
+
+    // Os três graus de obesidade compartilham a última faixa visual.
+    const indiceVisual = Math.min(indiceFaixa, 4);
+
+    faixasIMC[indiceVisual]?.classList.add("scale-active");
+
     elementoPeso.textContent = `${peso.toFixed(2)} kg`;
     elementoAltura.textContent = `${altura.toFixed(2)} m`;
 }
@@ -63,7 +105,19 @@ export function limparResultado(): void {
 
     elementoIMC.textContent = "--";
     elementoClassificacao.textContent = "Aguardando cálculo";
+    elementoClassificacao.classList.remove(
+        "status-underweight",
+        "status-normal",
+        "status-overweight",
+        "status-obesity"
+    );
     elementoPeso.textContent = "-- kg";
     elementoAltura.textContent = "-- m";
     elementoResultado.textContent = "";
+
+    // Remove o destaque das faixas ao limpar os resultados.
+    document.querySelectorAll<HTMLElement>(".scale-item").forEach((faixa) => {
+        faixa.classList.remove("scale-active");
+    });
+    
 }

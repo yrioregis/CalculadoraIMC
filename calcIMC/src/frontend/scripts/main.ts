@@ -32,6 +32,7 @@ formulario.addEventListener("submit", (evento) => {
     const validacao = validarDadosIMC(peso, altura);
 
     if (!validacao.valido) {
+        limparResultado();
         mostrarErros(elementoResultado, validacao.erros);
         return;
     }
