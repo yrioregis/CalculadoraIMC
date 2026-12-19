@@ -68,21 +68,16 @@ formulario.addEventListener("submit", (evento) => {
     const classificacao = classificarIMC(imc);
 
     // Registra o cálculo no histórico.
-    adicionarRegistro({
-        peso,
-        altura,
-        imc,
-        classificacao
-    });
+    adicionarRegistro({ peso, altura, imc, classificacao });
+
+    // Salva o histórico atualizado no localStorage.
+    salvarHistorico(obterHistorico());
 
     // Atualiza o resultado da calculadora.
     mostrarResultado(elementoResultado, imc, classificacao);
 
     // Atualiza os indicadores da visão geral.
     atualizarVisaoGeral(imc, classificacao, peso, altura);
-
-    // Salva o histórico atualizado no localStorage.
-    salvarHistorico(obterHistorico());
 
     // Atualiza a tabela de histórico.
     atualizarHistorico();

@@ -110,8 +110,16 @@ body {
 }
 
 .dashboard-section {
-    margin-bottom: 35px;
     scroll-margin-top: 20px;
+}
+
+/* Layout principal: calculadora e visão geral */
+
+.calculator-overview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: start;
 }
 
 .section-heading {
@@ -180,10 +188,10 @@ body {
 
 .imc-value {
     color: var(--primary-color);
-    font-size: 48px;
-    font-weight: 800;
+    font-size: 36px;
+    font-weight: 700;
     line-height: 1.2;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .classification-badge {
@@ -192,8 +200,9 @@ body {
     color: var(--primary-color);
     padding: 6px 12px;
     border-radius: 20px;
-    font-size: 13px;
+    font-size: 0.8rem;
     font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .overview-description {
@@ -261,10 +270,10 @@ body {
 .metric-card {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
     height: 100%;
     background-color: var(--background-card);
-    padding: 20px;
+    padding: 10px;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
 }
@@ -424,6 +433,10 @@ input:focus-visible {
         flex-direction: column;
     }
 
+    .calculator-overview-grid {
+        grid-template-columns: 1fr;
+    }
+
     .header-content h1 {
         font-size: 26px;
     }
@@ -436,10 +449,6 @@ input:focus-visible {
     .overview-card {
         grid-template-columns: 1fr;
         padding: 20px;
-    }
-
-    .imc-value {
-        font-size: 40px;
     }
 
     .calculator-card {
@@ -466,15 +475,7 @@ input:focus-visible {
     }
 }
 
-/* Classificação do IMC */
-.classification-badge {
-    display: inline-block;
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 0.9rem;
-    font-weight: 700;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
+
 
 /* Abaixo do peso */
 .status-underweight {
