@@ -2,10 +2,7 @@
 // @vitest-environment jsdom
 
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import {
-    adicionarRegistro,
-    limparHistorico
-} from "../../src/core/history";
+import { adicionarRegistro, limparHistorico, obterHistorico } from "../../src/core/history";
 import { atualizarHistorico } from "../../src/frontend/scripts/ui/history";
 
 describe("atualizarHistorico", () => {
@@ -20,6 +17,7 @@ describe("atualizarHistorico", () => {
 
     afterEach(() => {
         limparHistorico();
+        localStorage.clear();
         document.body.innerHTML = "";
     });
 
@@ -87,4 +85,54 @@ describe("atualizarHistorico", () => {
             "Não foi possível localizar os elementos do histórico."
         );
     });
+
+    it("deve excluir o registro selecionado e atualizar a persistência", () => {
+        adicionarRegistro({
+            peso: 70,
+            altura: 1.75,
+            imc: 22.857142857,
+            classificacao: "Peso normal"
+        });
+
+        adicionarRegistro({
+            peso: 85,
+            altura: 1.70,
+            imc: 29.411764706,
+            classificacao: "Sobrepeso"
+        });
+
+        const historicoAntes = obterHistorico();
+        const idParaExcluir = historicoAntes[0].id;
+
+        atualizarHistorico();
+
+        const botaoExcluir = document.querySelector<HTMLButtonElement>(
+            `.history-delete-button[data-id="${idParaExcluir}"]`
+        );
+
+        expect(botaoExcluir).not.toBeNull();
+
+        botaoExcluir?.click();
+
+        const historicoDepois = obterHistorico();
+
+        expect(historicoDepois).toHaveLength(1);
+        expect(historicoDepois[0].id).not.toBe(idParaExcluir);
+
+        expect(
+            document.querySelector("#history-count")?.textContent
+        ).toBe("1 registro");
+
+        expect(
+            document.querySelectorAll("#history-body tr")
+        ).toHaveLength(1);
+
+        const historicoSalvo = JSON.parse(
+            localStorage.getItem("calculadora-imc-historico") ?? "[]"
+        );
+
+        expect(historicoSalvo).toHaveLength(1);
+        expect(historicoSalvo[0].id).not.toBe(idParaExcluir);
+    });
+
 });

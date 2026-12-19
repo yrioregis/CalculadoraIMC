@@ -3,14 +3,9 @@ import { calcularIMC } from "../../core/imc";
 import { classificarIMC } from "../../core/classification";
 import { validarDadosIMC } from "../../core/validation";
 import { adicionarRegistro } from "../../core/history";
-import { obterHistorico, restaurarHistorico } from "../../core/history";
-import { carregarHistorico, salvarHistorico } from "./storage/history-storage";
-import {
-    mostrarResultado,
-    mostrarErros,
-    atualizarVisaoGeral,
-    limparResultado
-} from "./ui/result";
+import { obterHistorico, restaurarHistorico, limparHistorico } from "../../core/history";
+import { carregarHistorico, salvarHistorico, removerHistoricoSalvo } from "./storage/history-storage";
+import { mostrarResultado, mostrarErros, atualizarVisaoGeral, limparResultado } from "./ui/result";
 import { atualizarHistorico } from "./ui/history";
 import { converterEntradaNumerica } from "./utils/number";
 
@@ -19,16 +14,29 @@ const formulario = document.querySelector<HTMLFormElement>("form.form");
 const campoPeso = document.querySelector<HTMLInputElement>("#input-teste-1");
 const campoAltura = document.querySelector<HTMLInputElement>("#input-teste-2");
 const elementoResultado = document.querySelector<HTMLElement>(".resultado");
+const botaoLimparHistorico = document.querySelector<HTMLButtonElement>("#clear-history-button");
 
 // Verifica se os elementos necessários existem.
 if (!formulario || !campoPeso || !campoAltura || !elementoResultado) {
     throw new Error("Não foi possível localizar os elementos da calculadora.");
 }
 
+botaoLimparHistorico?.addEventListener("click", () => {
+    const confirmar = window.confirm(
+        "Tem certeza de que deseja excluir todo o histórico?"
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    limparHistorico();
+    removerHistoricoSalvo();
+    atualizarHistorico();
+});
+
 const historicoSalvo = carregarHistorico();
-
 restaurarHistorico(historicoSalvo);
-
 atualizarHistorico();
 
 // Executa o cálculo quando o formulário é enviado.

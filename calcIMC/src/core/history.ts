@@ -54,3 +54,14 @@ export function limparHistorico(): void {
 export function restaurarHistorico(registros: RegistroIMC[]): void {
     historico.splice(0, historico.length, ...registros);
 }
+
+
+export function excluirRegistro(id: string): void {
+    const indice = historico.findIndex(
+        (registro) => registro.id === id
+    );
+
+    if (indice !== -1) {
+        historico.splice(indice, 1);
+    }
+}

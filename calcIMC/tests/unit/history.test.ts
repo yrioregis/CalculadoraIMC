@@ -3,7 +3,8 @@ import {
     adicionarRegistro,
     obterHistorico,
     limparHistorico,
-    restaurarHistorico
+    restaurarHistorico,
+    excluirRegistro
 } from "../../src/core/history";
 
 describe("Histórico de IMC", () => {
@@ -124,6 +125,53 @@ describe("Histórico de IMC", () => {
         expect(obterHistorico()).toHaveLength(1);
         expect(obterHistorico()[0].id).toBe("registro-1");
         expect(obterHistorico()[0].peso).toBe(70);
+    });
+
+    it("deve excluir somente o registro informado pelo id", () => {
+        adicionarRegistro({
+            peso: 70,
+            altura: 1.75,
+            imc: 70 / 1.75 ** 2,
+            classificacao: "Peso normal"
+        });
+
+        adicionarRegistro({
+            peso: 90,
+            altura: 1.80,
+            imc: 90 / 1.80 ** 2,
+            classificacao: "Sobrepeso"
+        });
+
+        const historicoAntes = obterHistorico();
+        const idParaExcluir = historicoAntes[0].id;
+
+        excluirRegistro(idParaExcluir);
+
+        const historicoDepois = obterHistorico();
+
+        expect(historicoDepois).toHaveLength(1);
+        expect(historicoDepois[0].id).not.toBe(idParaExcluir);
+    });
+
+    
+    it("não deve alterar o histórico quando o id não existir", () => {
+        adicionarRegistro({
+            peso: 70,
+            altura: 1.75,
+            imc: 70 / 1.75 ** 2,
+            classificacao: "Peso normal"
+        });
+
+        const historicoAntes = obterHistorico();
+
+        excluirRegistro("id-inexistente");
+
+        expect(obterHistorico()).toEqual(historicoAntes);
+    });
+
+    it("não deve gerar erro ao excluir de um histórico vazio", () => {
+        expect(() => excluirRegistro("id-inexistente")).not.toThrow();
+        expect(obterHistorico()).toHaveLength(0);
     });
 
 });

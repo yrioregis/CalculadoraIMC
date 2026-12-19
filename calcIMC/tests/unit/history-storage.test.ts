@@ -94,6 +94,8 @@ describe("Persistência do histórico", () => {
 
 
     it("deve descartar o histórico quando o JSON estiver corrompido", () => {
+        vi.spyOn(console, "error").mockImplementation(() => {});
+        
         localStorage.setItem(
             "calculadora-imc-historico",
             "{ json inválido"
