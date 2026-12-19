@@ -2,15 +2,17 @@
 import { calcularIMC } from "../../core/imc";
 import { classificarIMC } from "../../core/classification";
 import { validarDadosIMC } from "../../core/validation";
+import { adicionarRegistro } from "../../core/history";
+import { obterHistorico, restaurarHistorico } from "../../core/history";
+import { carregarHistorico, salvarHistorico } from "./storage/history-storage";
 import {
     mostrarResultado,
     mostrarErros,
     atualizarVisaoGeral,
     limparResultado
 } from "./ui/result";
-import { converterEntradaNumerica } from "./utils/number";
-import { adicionarRegistro } from "../../core/history";
 import { atualizarHistorico } from "./ui/history";
+import { converterEntradaNumerica } from "./utils/number";
 
 // Recupera os elementos da interface.
 const formulario = document.querySelector<HTMLFormElement>("form.form");
@@ -22,6 +24,12 @@ const elementoResultado = document.querySelector<HTMLElement>(".resultado");
 if (!formulario || !campoPeso || !campoAltura || !elementoResultado) {
     throw new Error("Não foi possível localizar os elementos da calculadora.");
 }
+
+const historicoSalvo = carregarHistorico();
+
+restaurarHistorico(historicoSalvo);
+
+atualizarHistorico();
 
 // Executa o cálculo quando o formulário é enviado.
 formulario.addEventListener("submit", (evento) => {
@@ -72,6 +80,9 @@ formulario.addEventListener("submit", (evento) => {
 
     // Atualiza os indicadores da visão geral.
     atualizarVisaoGeral(imc, classificacao, peso, altura);
+
+    // Salva o histórico atualizado no localStorage.
+    salvarHistorico(obterHistorico());
 
     // Atualiza a tabela de histórico.
     atualizarHistorico();

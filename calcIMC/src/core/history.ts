@@ -44,3 +44,13 @@ export function obterHistorico(): RegistroIMC[] {
 export function limparHistorico(): void {
     historico.length = 0;
 }
+
+
+/**
+ * Substitui os registros atuais pelos registros recuperados.
+ *
+ * Utilizada para restaurar o histórico persistido.
+ */
+export function restaurarHistorico(registros: RegistroIMC[]): void {
+    historico.splice(0, historico.length, ...registros);
+}

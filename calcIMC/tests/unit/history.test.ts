@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import {
     adicionarRegistro,
     obterHistorico,
-    limparHistorico
+    limparHistorico,
+    restaurarHistorico
 } from "../../src/core/history";
 
 describe("Histórico de IMC", () => {
@@ -104,4 +105,25 @@ describe("Histórico de IMC", () => {
 
         expect(obterHistorico()).toHaveLength(0);
     });
+
+
+    it("deve restaurar registros no histórico em memória", () => {
+        const registros = [
+            {
+                id: "registro-1",
+                peso: 70,
+                altura: 1.75,
+                imc: 22.86,
+                classificacao: "Peso normal" as const,
+                dataCalculo: new Date("2026-12-19T10:00:00")
+            }
+        ];
+
+        restaurarHistorico(registros);
+
+        expect(obterHistorico()).toHaveLength(1);
+        expect(obterHistorico()[0].id).toBe("registro-1");
+        expect(obterHistorico()[0].peso).toBe(70);
+    });
+
 });
