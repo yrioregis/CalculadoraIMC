@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="Calculadora de IMC para calcular e acompanhar seu Índice de Massa Corporal."
+    >
+
+    <title>Calculadora IMC | Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Commissioner:wght@400;500;600;700&family=Material+Symbols+Outlined"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="./styles/style.css">
+</head>
+
+<body>
+
+    <div class="app-background">
+
+        <div class="app-window">
+
+            <!-- Cabeçalho -->
+            <header class="dashboard-header">
+
+                <div>
+                    <h1>Calculadora IMC</h1>
+
+                    <p>
+                        Acompanhe seus indicadores corporais.
+                    </p>
+                </div>
+
+                <div class="header-indicator">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>Pronto para calcular</span>
+                </div>
+
+            </header>
+
+            <!-- Conteúdo principal -->
+            <main class="dashboard-content">
+
+                <!-- Área principal -->
+                <div class="calculator-overview-grid">
+
+                    <!-- Calculadora -->
+                    <section id="calculate" class="dashboard-section">
+
+                        <div class="section-heading">
+                            <h2>Calcular IMC</h2>
+
+                            <p>
+                                Informe seus dados para calcular seu índice corporal.
+                            </p>
+                        </div>
+
+                        <article class="calculator-card">
+
+                            <form id="imc-form" class="form" novalidate>
+
+                                <div class="form-fields">
+
+                                    <!-- Peso -->
+                                    <label class="form-label" for="input-teste-1">
+                                        Peso corporal
+
+                                        <div class="input-wrapper">
+                                            <input
+                                                type="number"
+                                                id="input-teste-1"
+                                                class="form-control"
+                                                placeholder="Ex.: 70"
+                                                min="0"
+                                                step="any"
+                                                required
+                                            >
+
+                                            <span class="input-suffix">kg</span>
+                                        </div>
+                                    </label>
+
+                                    <!-- Altura -->
+                                    <label class="form-label" for="input-teste-2">
+                                        Altura
+
+                                        <div class="input-wrapper">
+                                            <input
+                                                type="text"
+                                                id="input-teste-2"
+                                                class="form-control"
+                                                placeholder="Ex.: 1,75"
+                                                inputmode="decimal"
+                                                required
+                                            >
+
+                                            <span class="input-suffix">m</span>
+                                        </div>
+                                    </label>
+
+                                </div>
+
+                                <!-- Ações -->
+                                <div class="calculator-actions">
+
+                                    <button
+                                        type="submit"
+                                        class="btn-calculate"
+                                    >
+                                        <span class="material-symbols-outlined" aria-hidden="true">
+                                            calculate
+                                        </span>
+
+                                        Calcular IMC
+                                    </button>
+
+                                    <button
+                                        type="reset"
+                                        class="btn-reset"
+                                    >
+                                        Limpar campos
+                                    </button>
+
+                                </div>
+
+                            </form>
+
+                            <!-- Resultado -->
+                            <div
+                                id="resultado"
+                                class="resultado status-pending"
+                                role="status"
+                                aria-live="polite"
+                                aria-atomic="true"
+                                aria-relevant="text"
+                            ></div>
+
+                        </article>
+
+                    </section>
+
+                    <!-- Visão geral -->
+                    <section id="overview" class="dashboard-section">
+
+                        <div class="section-heading">
+                            <h2>Visão geral</h2>
+
+                            <p>
+                                Confira seus indicadores corporais.
+                            </p>
+                        </div>
+
+                        <!-- Resultado principal -->
+                        <article class="overview-card">
+
+                            <div class="overview-result">
+
+                                <span class="card-label">
+                                    SEU IMC ATUAL
+                                </span>
+
+                                <div
+                                    id="overview-imc"
+                                    class="imc-value"
+                                >
+                                    --
+                                </div>
+
+                                <span
+                                    id="overview-classificacao"
+                                    class="classification-badge status-pending"
+                                >
+                                    Aguardando cálculo
+                                </span>
+
+                                <p
+                                    id="overview-description"
+                                    class="overview-description"
+                                >
+                                    Informe seu peso e sua altura para visualizar a classificação.
+                                </p>
+
+                            </div>
+
+                            <!-- Escala -->
+                            <div class="overview-scale">
+
+                                <span class="card-label">
+                                    FAIXAS DE IMC
+                                </span>
+
+                                <div
+                                    class="imc-scale"
+                                    role="img"
+                                    aria-label="Escala de classificação do IMC"
+                                >
+                                    <span
+                                        id="scale-low"
+                                        class="scale-item scale-low"
+                                    ></span>
+
+                                    <span
+                                        id="scale-normal"
+                                        class="scale-item scale-normal"
+                                    ></span>
+
+                                    <span
+                                        id="scale-overweight"
+                                        class="scale-item scale-overweight"
+                                    ></span>
+
+                                    <span
+                                        id="scale-obesity-one"
+                                        class="scale-item scale-obesity-one"
+                                    ></span>
+
+                                    <span
+                                        id="scale-obesity-two"
+                                        class="scale-item scale-obesity-two"
+                                    ></span>
+                                </div>
+
+                                <div class="scale-labels">
+                                    <span>Abaixo</span>
+                                    <span>Normal</span>
+                                    <span>Sobrepeso</span>
+                                    <span>Obesidade</span>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                        <!-- Indicadores secundários -->
+                        <div class="overview-metrics">
+
+                            <article class="metric-card">
+
+                                <span class="metric-icon material-symbols-outlined" aria-hidden="true">
+                                    scale
+                                </span>
+
+                                <div>
+                                    <span class="card-label">
+                                        PESO INFORMADO
+                                    </span>
+
+                                    <strong id="overview-peso">
+                                        --
+                                    </strong>
+                                </div>
+
+                            </article>
+
+                            <article class="metric-card">
+
+                                <span class="metric-icon material-symbols-outlined" aria-hidden="true">
+                                    height
+                                </span>
+
+                                <div>
+                                    <span class="card-label">
+                                        ALTURA INFORMADA
+                                    </span>
+
+                                    <strong id="overview-altura">
+                                        --
+                                    </strong>
+                                </div>
+
+                            </article>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Histórico -->
+                <section id="history" class="dashboard-section">
+
+                    <div class="section-heading">
+                        <h2>Histórico de cálculos</h2>
+
+                        <p>
+                            Consulte os resultados dos cálculos realizados.
+                        </p>
+                    </div>
+
+                    <article class="history-card">
+
+                        <div class="history-header">
+
+                            <span
+                                id="history-count"
+                                class="history-count"
+                            >
+                                0 registros
+                            </span>
+
+                            <button
+                                type="button"
+                                id="clear-history-button"
+                                class="history-clear-button"
+                            >
+                                <span class="material-symbols-outlined" aria-hidden="true">
+                                    delete_sweep
+                                </span>
+
+                                Limpar histórico
+                            </button>
+
+                        </div>
+
+                        <!-- Tabela -->
+                        <div class="history-table-container">
+
+                            <table class="history-table">
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Data</th>
+                                        <th scope="col">Peso</th>
+                                        <th scope="col">Altura</th>
+                                        <th scope="col">IMC</th>
+                                        <th scope="col">Classificação</th>
+                                        <th scope="col" class="actions-column">Ações</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="history-body">
+                                    <tr>
+                                        <td colspan="6" class="history-empty">
+                                            Nenhum cálculo realizado.
+                                        </td>
+                                    </tr>
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+                <!-- Rodapé -->
+                <footer class="dashboard-footer">
+                    <p>
+                        O IMC é um indicador de triagem e não substitui uma avaliação profissional de saúde.
+                    </p>
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script type="module" src="./scripts/main.ts"></script>
+
+</body>
+</html>

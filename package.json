@@ -1,0 +1,22 @@
+{
+  "name": "calculadora-imc",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Aplicação para cálculo e acompanhamento do Índice de Massa Corporal",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run"
+  },
+  "keywords": [],
+  "author": "yrio.menezes",
+  "license": "ISC",
+  "devDependencies": {
+    "jsdom": "^31.3.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
