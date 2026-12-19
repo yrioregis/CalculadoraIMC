@@ -1,7 +1,7 @@
 
 // @vitest-environment jsdom
 
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import type { RegistroIMC } from "../../src/core/types";
 import {
     salvarHistorico,
@@ -12,6 +12,7 @@ import {
 describe("Persistência do histórico", () => {
     afterEach(() => {
         localStorage.clear();
+        vi.restoreAllMocks();
     });
 
     it("deve retornar uma lista vazia quando não houver histórico salvo", () => {
@@ -90,4 +91,111 @@ describe("Persistência do histórico", () => {
 
         expect(carregarHistorico()).toEqual([]);
     });
+
+
+    it("deve descartar o histórico quando o JSON estiver corrompido", () => {
+        localStorage.setItem(
+            "calculadora-imc-historico",
+            "{ json inválido"
+        );
+
+        const historico = carregarHistorico();
+
+        expect(historico).toEqual([]);
+        expect(
+            localStorage.getItem("calculadora-imc-historico")
+        ).toBeNull();
+    });
+
+    it("deve descartar o histórico quando o conteúdo não for uma lista", () => {
+        localStorage.setItem(
+            "calculadora-imc-historico",
+            JSON.stringify({ peso: 70 })
+        );
+
+        const historico = carregarHistorico();
+
+        expect(historico).toEqual([]);
+        expect(
+            localStorage.getItem("calculadora-imc-historico")
+        ).toBeNull();
+    });
+
+
+    it("deve descartar registros com estrutura inválida", () => {
+        localStorage.setItem(
+            "calculadora-imc-historico",
+            JSON.stringify([
+                {
+                    id: "registro-1",
+                    peso: -70,
+                    altura: 1.75,
+                    imc: 22.86,
+                    classificacao: "Peso normal",
+                    dataCalculo: "2026-12-19T10:00:00.000Z"
+                }
+            ])
+        );
+
+        expect(carregarHistorico()).toEqual([]);
+        expect(
+            localStorage.getItem("calculadora-imc-historico")
+        ).toBeNull();
+    });
+
+    it("deve descartar registros com classificação desconhecida", () => {
+        localStorage.setItem(
+            "calculadora-imc-historico",
+            JSON.stringify([
+                {
+                    id: "registro-1",
+                    peso: 70,
+                    altura: 1.75,
+                    imc: 22.86,
+                    classificacao: "Classificação inválida",
+                    dataCalculo: "2026-12-19T10:00:00.000Z"
+                }
+            ])
+        );
+
+        expect(carregarHistorico()).toEqual([]);
+    });
+
+
+    it("deve retornar false quando ocorrer uma falha ao salvar", () => {
+        const erro = new Error("Armazenamento indisponível");
+
+        vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+            throw erro;
+        });
+
+        vi.spyOn(console, "error").mockImplementation(() => {});
+
+        const resultado = salvarHistorico([]);
+
+        expect(resultado).toBe(false);
+    });
+
+    
+    it("deve retornar lista vazia quando ocorrer falha na leitura", () => {
+        vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+            throw new Error("Armazenamento indisponível");
+        });
+
+        vi.spyOn(console, "error").mockImplementation(() => {});
+
+        expect(carregarHistorico()).toEqual([]);
+    });
+
+    it("deve retornar false quando ocorrer falha na remoção", () => {
+        vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => {
+            throw new Error("Armazenamento indisponível");
+        });
+
+        vi.spyOn(console, "error").mockImplementation(() => {});
+
+        expect(removerHistoricoSalvo()).toBe(false);
+    });
+
+
 });
